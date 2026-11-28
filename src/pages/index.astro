@@ -10,34 +10,40 @@ const posts = (await getPosts()).slice(0, 5);
 ---
 
 <Base title="Justin Toomey" description={siteDescription}>
-  <div class="intro">
-    <p class="lead">
-      I'm Justin Toomey. This is my site: a place to publish essays, and a place to show websites I have made.
-    </p>
-    <p>
-      I want it to sit in the same tradition as the independent tech writers I read — John Gruber, John Siracusa,
-      Marco Arment, Casey Liss. Not a copy of their layouts. The same habits: a page that is meant to be read, links
-      that go somewhere, a point of view, and a niche small enough to live in.
-    </p>
-    <p>
-      The essays and the projects on this version of the site are samples. They are labeled. They are here so the
-      reading and the work pages are real before I replace them with the true record.
-    </p>
-  </div>
-
-  <h2>Recent writing</h2>
-  {
-    posts.length === 0 ? (
-      <p>
-        No posts yet. Add a Markdown file in <code>src/content/blog</code>.
+  <section class="band band-rise">
+    <div class="intro">
+      <p class="lead">
+        I'm Justin Toomey. This is my site: a place to publish essays, and a place to show websites I have made.
       </p>
-    ) : (
-      <PostList posts={posts} level={3} />
-    )
-  }
-  <p class="more"><a href="/blog/">All posts</a></p>
+      <p>
+        I want it to sit in the same tradition as the independent tech writers I read — John Gruber, John Siracusa,
+        Marco Arment, Casey Liss. Not a copy of their layouts. The same habits: a page that is meant to be read, links
+        that go somewhere, a point of view, and a niche small enough to live in.
+      </p>
+      <p>
+        The essays and the projects on this version of the site are samples. They are labeled. They are here so the
+        reading and the work pages are real before I replace them with the true record.
+      </p>
+    </div>
+  </section>
 
-  <h2>Featured sites</h2>
-  <p class="dek">Three placeholders. The premises are invented, and each card says so.</p>
-  <WorkList projects={projects} level={3} variant="teaser" />
+  <section class="band">
+    <h2>Recent writing</h2>
+    {
+      posts.length === 0 ? (
+        <p>
+          No posts yet. Add a Markdown file in <code>src/content/blog</code>.
+        </p>
+      ) : (
+        <PostList posts={posts} level={3} />
+      )
+    }
+    <p class="more"><a href="/blog/">All posts</a></p>
+  </section>
+
+  <section class="band band-settle">
+    <h2>Featured sites</h2>
+    <p class="dek">Three placeholders. The premises are invented, and each card says so.</p>
+    <WorkList projects={projects} level={3} variant="teaser" />
+  </section>
 </Base>

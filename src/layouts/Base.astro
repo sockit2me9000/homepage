@@ -1,7 +1,5 @@
 ---
 import Footer from '../components/Footer.astro';
-import Glass from '../components/Glass.astro';
-import Lattice from '../components/Lattice.astro';
 import Masthead from '../components/Masthead.astro';
 import { siteDescription, siteName } from '../data/site';
 import '../styles/global.css';
@@ -38,16 +36,16 @@ const feedUrl = new URL('/rss.xml', Astro.site);
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <div class="gutter-marks">
-      <Lattice placement="gutter" />
-      <Glass placement="gutter" />
-    </div>
-    <div class="sheet">
-      <Masthead isHome={isHome} />
-      <main id="content" tabindex="-1">
-        <slot />
-      </main>
-      <Footer />
+    <div class="window">
+      <div class="truss" aria-hidden="true"></div>
+      <div class="lights">
+        <Masthead isHome={isHome} />
+        <main id="content" tabindex="-1">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+      <div class="truss" aria-hidden="true"></div>
     </div>
   </body>
 </html>

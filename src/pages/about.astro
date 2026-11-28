@@ -9,52 +9,60 @@ import Base from '../layouts/Base.astro';
   title="About"
   description="About Justin Toomey. The résumé on this page is a labeled sample, not an employment history."
 >
-  <h1>About</h1>
-  <p>
-    I'm Justin Toomey. I write, and I make websites. This page is the short account of that work: a few lines on the
-    practice, then a résumé layout.
-  </p>
-  <p>
-    The résumé below is a sample. Every role, date, and skill line is a placeholder. It is not an employment history.
-  </p>
+  <header class="band band-rise">
+    <h1>About</h1>
+    <p>
+      I'm Justin Toomey. I write, and I make websites. This page is the short account of that work: a few lines on the
+      practice, then a résumé layout.
+    </p>
+    <p>
+      The résumé below is a sample. Every role, date, and skill line is a placeholder. It is not an employment history.
+    </p>
+  </header>
 
-  <h2>Sample résumé</h2>
-  <SampleNote>
-    Nothing in this list is a claim about real employment. Swap in the true record, and delete this note when you do.
-  </SampleNote>
-  <ol class="roles">
-    {
-      roles.map((role) => (
-        <li>
-          <h3>{role.title}</h3>
-          <p class="meta">{role.org}</p>
-          <p class="meta">{role.dates}</p>
-          <p>{role.detail}</p>
-        </li>
-      ))
-    }
-  </ol>
+  <section class="band">
+    <h2>Sample résumé</h2>
+    <SampleNote>
+      Nothing in this list is a claim about real employment. Swap in the true record, and delete this note when you do.
+    </SampleNote>
+    <ol class="roles">
+      {
+        roles.map((role) => (
+          <li>
+            <h3>{role.title}</h3>
+            <p class="meta">{role.org}</p>
+            <p class="meta">{role.dates}</p>
+            <p>{role.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-  <h2>Sample skills</h2>
-  <ul>
-    {skills.map((skill) => <li>{skill}</li>)}
-  </ul>
+  <section class="band">
+    <h2>Sample skills</h2>
+    <ul class="panes">
+      {skills.map((skill) => <li>{skill}</li>)}
+    </ul>
+  </section>
 
-  <h2>Sample selected work</h2>
-  <ul>
-    {
-      projects.map((project) => (
-        <li>
-          <a href={`/work/#${project.id}`}>{project.title}</a>
-        </li>
-      ))
-    }
-  </ul>
+  <section class="band band-settle">
+    <h2>Sample selected work</h2>
+    <ul class="panes">
+      {
+        projects.map((project) => (
+          <li>
+            <a href={`/work/#${project.id}`}>{project.title}</a>
+          </li>
+        ))
+      }
+    </ul>
 
-  <h2>This site</h2>
-  <p>
-    The pages are a static Astro site. Essays are Markdown files in <code>src/content/blog</code>. There is an
-    <a href="/rss.xml">RSS feed</a> for the posts. Replace the sample writing, the project cards, and the résumé lines
-    before treating any of them as a record.
-  </p>
+    <h2>This site</h2>
+    <p>
+      The pages are a static Astro site. Essays are Markdown files in <code>src/content/blog</code>. There is an
+      <a href="/rss.xml">RSS feed</a> for the posts. Replace the sample writing, the project cards, and the résumé lines
+      before treating any of them as a record.
+    </p>
+  </section>
 </Base>

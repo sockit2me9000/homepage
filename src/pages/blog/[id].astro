@@ -18,11 +18,11 @@ const { Content } = await render(post);
 
 <Base title={post.data.title} description={post.data.description} kind="article">
   <article class="post">
-    <header class="post-header">
+    <header class="band band-rise">
       <p class="meta">
         <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
         {post.data.sample && <span class="flag">Sample</span>}
-        {post.data.draft && <span class="flag">Draft</span>}
+        {post.data.draft && <span class="flag flag-draft">Draft</span>}
       </p>
       <h1>{post.data.title}</h1>
       {
@@ -33,16 +33,18 @@ const { Content } = await render(post);
         )
       }
     </header>
-    {
-      post.data.sample && (
-        <SampleNote>
-          Sample post. This essay is placeholder writing so the article page can be read. It is not a published piece
-          by Justin Toomey.
-        </SampleNote>
-      )
-    }
-    <div class="prose">
-      <Content />
+    <div class="band band-read">
+      {
+        post.data.sample && (
+          <SampleNote>
+            Sample post. This essay is placeholder writing so the article page can be read. It is not a published piece
+            by Justin Toomey.
+          </SampleNote>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
     </div>
   </article>
 </Base>

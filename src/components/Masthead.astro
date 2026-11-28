@@ -1,7 +1,4 @@
 ---
-import Glass from './Glass.astro';
-import Lattice from './Lattice.astro';
-import Mark from './Mark.astro';
 import { nav, siteName, tagline } from '../data/site';
 import { isCurrent } from '../lib/posts';
 
@@ -14,17 +11,9 @@ const pathname = Astro.url.pathname;
 ---
 
 <header class:list={['mast', { 'is-home': isHome }]}>
-  {
-    isHome && (
-      <div class="ornaments">
-        <Lattice placement="home" />
-        <Glass placement="home" />
-      </div>
-    )
-  }
-  <div class="brand">
-    <Mark />
-    <div class="brand-text">
+  <div class="name-band">
+    <div class="pane-gold" aria-hidden="true"></div>
+    <div class="name-cell">
       {
         isHome ? (
           <h1 class="site-name">{siteName}</h1>
@@ -50,5 +39,4 @@ const pathname = Astro.url.pathname;
       }
     </ul>
   </nav>
-  <div class="ties" aria-hidden="true"></div>
 </header>
