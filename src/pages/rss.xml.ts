@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Justin Toomey',
     description:
-      'Essays on making websites, and notes from a personal site. Sample posts are marked in the title.',
+      'Essays and linked blurbs from Justin Toomey. Sample entries are marked in the title.',
     site: context.site ?? 'https://example.com',
     trailingSlash: true,
     customData: '<language>en-us</language>',

@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import SampleNote from '../../components/SampleNote.astro';
 import Base from '../../layouts/Base.astro';
-import { formatDate } from '../../lib/posts';
+import { formatIndexDate } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -14,37 +14,55 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const kind = post.data.kind;
 ---
 
 <Base title={post.data.title} description={post.data.description} kind="article">
   <article class="post">
-    <header class="band band-rise">
-      <p class="meta">
-        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+    <header class="post-header">
+      <p class="entry-meta">
+        <span class="kind">{kind === 'link' ? 'Link' : 'Essay'}</span>
+        <time datetime={post.data.pubDate.toISOString()}>{formatIndexDate(post.data.pubDate)}</time>
         {post.data.sample && <span class="flag">Sample</span>}
         {post.data.draft && <span class="flag flag-draft">Draft</span>}
       </p>
       <h1>{post.data.title}</h1>
       {
         post.data.updatedDate && (
-          <p class="meta">
-            Updated <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
+          <p class="entry-meta">
+            Updated <time datetime={post.data.updatedDate.toISOString()}>{formatIndexDate(post.data.updatedDate)}</time>
           </p>
         )
       }
     </header>
-    <div class="band band-read">
-      {
-        post.data.sample && (
-          <SampleNote>
-            Sample post. This essay is placeholder writing so the article page can be read. It is not a published piece
-            by Justin Toomey.
-          </SampleNote>
-        )
-      }
-      <div class="prose">
-        <Content />
-      </div>
+    {
+      post.data.sample && kind === 'essay' && (
+        <SampleNote>
+          Sample post. This essay is placeholder writing so the article page can be read. It is not a published piece
+          by Justin Toomey.
+        </SampleNote>
+      )
+    }
+    {
+      post.data.sample && kind === 'link' && (
+        <SampleNote>
+          Sample link. This blurb is placeholder copy so the stream can show a linked item. It is not a published note
+          by Justin Toomey.
+        </SampleNote>
+      )
+    }
+    {
+      kind === 'link' && post.data.link && (
+        <p class="out">
+          <a href={post.data.link} rel="external">
+            Open the link
+            <span class="arrow" aria-hidden="true"> ↗</span>
+          </a>
+        </p>
+      )
+    }
+    <div class="prose">
+      <Content />
     </div>
   </article>
 </Base>

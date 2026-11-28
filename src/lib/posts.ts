@@ -13,13 +13,18 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
-export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
+export function formatIndexDate(date: Date): string {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  return `${year}.${month}.${day}`;
+}
+
+export function entryHref(post: Post): string {
+  if (post.data.kind === 'link' && post.data.link) {
+    return post.data.link;
+  }
+  return `/blog/${post.id}/`;
 }
 
 export function isCurrent(pathname: string, href: string): boolean {

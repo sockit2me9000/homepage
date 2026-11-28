@@ -13,26 +13,37 @@ function expectIncludes(path, needles) {
   return html;
 }
 
-expectIncludes('dist/index.html', [
-  'Justin Toomey',
-  'Recent writing',
-  'Featured sites',
-  'The page is the product',
-  'Bring a link, leave a link',
-  'Decide the temperature first',
-  'Sample project: a bookstore site',
-  'Sample project: a concert series',
-  'Sample project: a one-person studio',
-  'They are labeled.',
-]);
+function expectAbsent(path, html, needles) {
+  for (const needle of needles) {
+    assert.equal(html.includes(needle), false, `${path} should not include ${needle}`);
+  }
+}
 
-expectIncludes('dist/blog/index.html', [
-  '>Blog<',
+const home = expectIncludes('dist/index.html', [
+  'Justin Toomey',
+  'I build software at two scales.',
+  'FlightSafety',
+  'draftable.fun',
+  'forkingpaths.net',
+  'Builds',
+  'The Stream',
   'The page is the product',
   'Bring a link, leave a link',
   'Decide the temperature first',
+  'Sample link: the point of a blurb',
   'Sample',
 ]);
+expectAbsent('index', home, ['bookstore', 'concert series', 'one-person studio', 'NetJets']);
+
+const stream = expectIncludes('dist/blog/index.html', [
+  '>Stream<',
+  'The page is the product',
+  'Bring a link, leave a link',
+  'Decide the temperature first',
+  'Sample link: the point of a blurb',
+  'Sample',
+]);
+expectAbsent('stream', stream, ['>Blog<']);
 
 expectIncludes('dist/blog/the-page-is-the-product/index.html', [
   'The page is the product',
@@ -55,34 +66,45 @@ expectIncludes('dist/blog/decide-the-temperature/index.html', [
   'They are not clients',
 ]);
 
-expectIncludes('dist/work/index.html', [
-  'not clients',
-  'Sample project: a bookstore site',
-  'invented premise',
-  'id="bookstore"',
-  'id="concerts"',
-  'id="studio"',
+expectIncludes('dist/blog/sample-link-blurb/index.html', [
+  'Sample link.',
+  'not a published note',
+  'https://daringfireball.net/',
 ]);
+
+const work = expectIncludes('dist/work/index.html', [
+  'draftable.fun',
+  'forkingpaths.net',
+  'FlightSafety',
+  'id="draftable"',
+  'id="forking-paths"',
+  'id="flightsafety"',
+  'not a client project',
+  'Enterprise',
+]);
+expectAbsent('work', work, ['bookstore', 'invented premise', 'Sample project']);
 
 const about = expectIncludes('dist/about/index.html', [
-  'Sample résumé',
+  'Record',
   'not an employment history',
-  'Sample employer — replace this',
-  'Sample skill:',
-  'Sample selected work',
+  'FlightSafety',
+  'draftable.fun',
+  'forkingpaths.net',
 ]);
 
-for (const forbidden of ['Google', 'Apple', 'Microsoft', 'Meta', 'Amazon']) {
-  assert.equal(about.includes(forbidden), false, `about page should not name ${forbidden}`);
+const record = about.slice(about.indexOf('<main'));
+for (const forbidden of ['Google', 'Apple', 'Microsoft', 'Meta', 'Amazon', 'NetJets', 'Sample employer', 'Sample skill']) {
+  assert.equal(record.includes(forbidden), false, `about page should not name ${forbidden}`);
 }
 
 expectIncludes('dist/rss.xml', [
   'The page is the product (sample)',
   'Bring a link, leave a link (sample)',
   'Decide the temperature first (sample)',
+  'Sample link: the point of a blurb (sample)',
 ]);
 
-expectIncludes('dist/404.html', ['Page not found']);
+expectIncludes('dist/404.html', ['Not in the index']);
 expectIncludes('dist/sitemap-index.xml', ['sitemap']);
 
 console.log('verify-build: ok');

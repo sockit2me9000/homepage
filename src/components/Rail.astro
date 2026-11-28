@@ -1,0 +1,52 @@
+---
+import { nav, siteName, version } from '../data/site';
+import { isCurrent } from '../lib/posts';
+
+interface Props {
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<header class="rail">
+  <div class="rail-top">
+    {
+      isHome ? (
+        <h1 class="who">{siteName}</h1>
+      ) : (
+        <a class="who" href="/">
+          {siteName}
+        </a>
+      )
+    }
+    <p class="draft-mark">Draft index</p>
+    <button
+      type="button"
+      class="search-open"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Meta+K Control+K"
+    >
+      Search <kbd>⌘K</kbd>
+    </button>
+  </div>
+  <nav aria-label="Primary">
+    <ul class="nav-list">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <p class="rail-foot">
+    <span>J K move</span>
+    <a href="/rss.xml">RSS</a>
+    <span>v{version}</span>
+  </p>
+</header>

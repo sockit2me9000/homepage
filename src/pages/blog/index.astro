@@ -1,5 +1,5 @@
 ---
-import PostList from '../../components/PostList.astro';
+import Feed from '../../components/Feed.astro';
 import Base from '../../layouts/Base.astro';
 import { getPosts } from '../../lib/posts';
 
@@ -7,25 +7,21 @@ const posts = await getPosts();
 ---
 
 <Base
-  title="Blog"
-  description="Essays by Justin Toomey. The posts currently on this site are labeled samples."
+  title="Stream"
+  description="Essays and linked blurbs by Justin Toomey. The entries currently in the stream are labeled samples."
 >
-  <header class="band band-rise">
-    <h1>Blog</h1>
-    <p class="dek">
-      Longer notes on making websites and on the reading culture around them. The essays below are samples, written so
-      this index and the article pages can be read and then replaced.
-    </p>
-  </header>
-  <section class="band band-settle">
-    {
-      posts.length === 0 ? (
-        <p>
-          No posts yet. Add a Markdown file in <code>src/content/blog</code>.
-        </p>
-      ) : (
-        <PostList posts={posts} level={2} />
-      )
-    }
-  </section>
+  <h1>Stream</h1>
+  <p class="dek">
+    Essays are the long entries. Linked blurbs are indented and leave the site. Everything here is a sample, written so
+    the index can be read and then replaced.
+  </p>
+  {
+    posts.length === 0 ? (
+      <p>
+        No entries yet. Add a Markdown file in <code>src/content/blog</code>.
+      </p>
+    ) : (
+      <Feed posts={posts} level={2} />
+    )
+  }
 </Base>

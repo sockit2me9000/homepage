@@ -1,49 +1,37 @@
 ---
-import PostList from '../components/PostList.astro';
-import WorkList from '../components/WorkList.astro';
+import Builds from '../components/Builds.astro';
+import Feed from '../components/Feed.astro';
 import { siteDescription } from '../data/site';
-import { projects } from '../data/work';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
 
-const posts = (await getPosts()).slice(0, 5);
+const posts = await getPosts();
 ---
 
 <Base title="Justin Toomey" description={siteDescription}>
-  <section class="band band-rise">
-    <div class="intro">
-      <p class="lead">
-        I'm Justin Toomey. This is my site: a place to publish essays, and a place to show websites I have made.
-      </p>
-      <p>
-        I want it to sit in the same tradition as the independent tech writers I read — John Gruber, John Siracusa,
-        Marco Arment, Casey Liss. Not a copy of their layouts. The same habits: a page that is meant to be read, links
-        that go somewhere, a point of view, and a niche small enough to live in.
-      </p>
-      <p>
-        The essays and the projects on this version of the site are samples. They are labeled. They are here so the
-        reading and the work pages are real before I replace them with the true record.
-      </p>
-    </div>
-  </section>
+  <p class="bio">
+    I build software at two scales. At FlightSafety the scope is product and architecture for aviation training. The
+    same index holds the indie sites,
+    <a href="https://draftable.fun/">Draftable</a> and <a href="https://forkingpaths.net/">Forking Paths</a>.
+  </p>
 
-  <section class="band">
-    <h2>Recent writing</h2>
-    {
-      posts.length === 0 ? (
-        <p>
-          No posts yet. Add a Markdown file in <code>src/content/blog</code>.
-        </p>
-      ) : (
-        <PostList posts={posts} level={3} />
-      )
-    }
-    <p class="more"><a href="/blog/">All posts</a></p>
-  </section>
-
-  <section class="band band-settle">
-    <h2>Featured sites</h2>
-    <p class="dek">Three placeholders. The premises are invented, and each card says so.</p>
-    <WorkList projects={projects} level={3} variant="teaser" />
-  </section>
+  <div class="tracks">
+    <section class="track" aria-labelledby="builds-heading">
+      <h2 id="builds-heading"><span class="idx">01</span> Builds</h2>
+      <Builds variant="home" />
+    </section>
+    <section class="track" aria-labelledby="stream-heading">
+      <h2 id="stream-heading"><span class="idx">02</span> The Stream</h2>
+      <p class="dek">Essays stay on the site. Linked blurbs leave it. Both are samples until they are replaced.</p>
+      {
+        posts.length === 0 ? (
+          <p>
+            No entries yet. Add a Markdown file in <code>src/content/blog</code>.
+          </p>
+        ) : (
+          <Feed posts={posts} level={3} />
+        )
+      }
+    </section>
+  </div>
 </Base>
