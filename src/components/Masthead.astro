@@ -1,4 +1,5 @@
 ---
+import Glass from './Glass.astro';
 import Lattice from './Lattice.astro';
 import Mark from './Mark.astro';
 import { nav, siteName, tagline } from '../data/site';
@@ -13,7 +14,14 @@ const pathname = Astro.url.pathname;
 ---
 
 <header class:list={['mast', { 'is-home': isHome }]}>
-  {isHome && <Lattice placement="home" />}
+  {
+    isHome && (
+      <div class="ornaments">
+        <Lattice placement="home" />
+        <Glass placement="home" />
+      </div>
+    )
+  }
   <div class="brand">
     <Mark />
     <div class="brand-text">

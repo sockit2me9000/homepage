@@ -56,6 +56,10 @@
   --sample-bg: #efe6c8;
   --focus: #7c2d12;
   --wood: #6b3e24;
+  --glass-clear: #f4efe4;
+  --glass-gold: #e0a82e;
+  --glass-red: #7c2d12;
+  --glass-blue: #2457a6;
   --ties: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14' fill='none'%3E%3Cpath d='M0 2.2H28' stroke='%23000' stroke-width='1.8'/%3E%3Cpath d='M5 4.4V12.2M14 4.4V12.2M23 4.4V12.2' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
   --display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
@@ -77,6 +81,10 @@
     --sample-bg: #2c2820;
     --focus: #f0b59a;
     --wood: #e2b07a;
+    --glass-clear: #2a2622;
+    --glass-gold: #e0a82e;
+    --glass-red: #d4654a;
+    --glass-blue: #7ea0d4;
     --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   }
 }
@@ -196,13 +204,57 @@ main:focus {
   aspect-ratio: 84 / 72;
 }
 
-.lattice-home {
-  width: 6.75rem;
-  margin: 0 0 0.85rem;
+.ornaments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem 1rem;
+  margin-bottom: 0.85rem;
 }
 
+.lattice-home {
+  width: 4.15rem;
+  margin: 0;
+}
+
+.glass-home {
+  width: 6.4rem;
+}
+
+.gutter-marks,
 .lattice-gutter {
   display: none;
+}
+
+.glass {
+  display: block;
+  height: auto;
+  aspect-ratio: 120 / 72;
+  color: var(--ink);
+}
+
+.pane-clear {
+  fill: var(--glass-clear);
+}
+
+.pane-gold {
+  fill: var(--glass-gold);
+}
+
+.pane-red {
+  fill: var(--glass-red);
+}
+
+.pane-blue {
+  fill: var(--glass-blue);
+}
+
+.glass .lead {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: miter;
+  stroke-linecap: square;
 }
 
 .mast.is-home .mark {
@@ -557,16 +609,28 @@ main :is(ul, ol):not(.post-list, .work-list, .roles) {
 }
 
 @media (min-width: 62rem) {
-  .lattice-gutter {
-    display: block;
+  .gutter-marks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
     position: fixed;
-    top: 5.5rem;
-    left: max(1.25rem, calc(50% - 21rem - 6.4rem));
-    width: 4.6rem;
+    top: 5.25rem;
+    left: max(1rem, calc(50% - 21rem - 7.4rem));
+    width: 5.6rem;
     pointer-events: none;
   }
 
-  .lattice-home {
+  .lattice-gutter {
+    display: block;
+    width: 4.35rem;
+  }
+
+  .glass-gutter {
+    width: 5.6rem;
+  }
+
+  .ornaments {
     display: none;
   }
 }
@@ -586,6 +650,10 @@ main :is(ul, ol):not(.post-list, .work-list, .roles) {
 
   .mast.is-home .mark {
     width: min(8.75rem, 70%);
+  }
+
+  .glass-home {
+    width: min(6.4rem, 48%);
   }
 }
 
@@ -625,7 +693,7 @@ main :is(ul, ol):not(.post-list, .work-list, .roles) {
   .skip,
   nav,
   .colophon,
-  .lattice-gutter {
+  .gutter-marks {
     display: none;
   }
 

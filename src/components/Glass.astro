@@ -1,0 +1,23 @@
+---
+interface Props {
+  placement: 'home' | 'gutter';
+}
+
+const { placement } = Astro.props;
+---
+
+<svg
+  class:list={['glass', `glass-${placement}`]}
+  viewBox="0 0 120 72"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect class="pane pane-clear" x="2" y="2" width="116" height="68"></rect>
+  <rect class="pane pane-gold" x="96" y="2" width="22" height="16"></rect>
+  <rect class="pane pane-blue" x="2" y="18" width="26" height="14"></rect>
+  <rect class="pane pane-red" x="42" y="52" width="28" height="18"></rect>
+  <path
+    class="lead"
+    d="M2 2 H118 V70 H2 Z M2 18 H118 M2 46 H118 M2 32 H28 M42 52 H70 M28 2 V70 M42 18 V70 M70 2 V70 M96 2 V46 M42 46 L56 28 L70 46"
+  ></path>
+</svg>
