@@ -1,0 +1,36 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Post = CollectionEntry<'blog'>;
+
+export async function getPosts(): Promise<Post[]> {
+  const posts = await getCollection('blog', ({ data }) => {
+    if (data.draft && import.meta.env.PROD) {
+      return false;
+    }
+    return true;
+  });
+
+  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
+export function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+export function isCurrent(pathname: string, href: string): boolean {
+  if (href === '/rss.xml') {
+    return pathname === '/rss.xml';
+  }
+
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  if (href === '/') {
+    return path === '/';
+  }
+
+  return path.startsWith(href);
+}

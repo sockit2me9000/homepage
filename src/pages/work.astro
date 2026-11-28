@@ -1,0 +1,17 @@
+---
+import WorkList from '../components/WorkList.astro';
+import { projects } from '../data/work';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Work"
+  description="Websites made by Justin Toomey. The projects currently listed are labeled samples, not clients."
+>
+  <h1>Work</h1>
+  <p>
+    Websites I have made will live here. These three cards are placeholders with invented premises, not clients.
+    Replace each one, or delete it.
+  </p>
+  <WorkList projects={projects} level={2} variant="full" />
+</Base>

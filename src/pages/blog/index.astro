@@ -1,0 +1,27 @@
+---
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base
+  title="Blog"
+  description="Essays by Justin Toomey. The posts currently on this site are labeled samples."
+>
+  <h1>Blog</h1>
+  <p class="dek">
+    Longer notes on making websites and on the reading culture around them. The essays below are samples, written so
+    this index and the article pages can be read and then replaced.
+  </p>
+  {
+    posts.length === 0 ? (
+      <p>
+        No posts yet. Add a Markdown file in <code>src/content/blog</code>.
+      </p>
+    ) : (
+      <PostList posts={posts} level={2} />
+    )
+  }
+</Base>
