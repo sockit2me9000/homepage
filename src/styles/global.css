@@ -55,8 +55,8 @@
   --visited: #5c3d45;
   --sample-bg: #efe6c8;
   --focus: #7c2d12;
-  --steel: #5c656e;
-  --track: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 18' fill='none'%3E%3Cpath d='M0 7H270C320 7 348 2.4 392 2.4C424 2.4 452 6.2 480 8' stroke='%23000' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M0 11.2H270C320 11.2 348 6.6 392 6.6C424 6.6 452 10.4 480 12.2' stroke='%23000' stroke-width='1.4' stroke-linecap='round' opacity='0.58'/%3E%3C/svg%3E");
+  --wood: #6b3e24;
+  --ties: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14' fill='none'%3E%3Cpath d='M0 2.2H28' stroke='%23000' stroke-width='1.8'/%3E%3Cpath d='M5 4.4V12.2M14 4.4V12.2M23 4.4V12.2' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
   --display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", sans-serif;
@@ -76,7 +76,7 @@
     --visited: #e0c2c6;
     --sample-bg: #2c2820;
     --focus: #f0b59a;
-    --steel: #b7b3ab;
+    --wood: #e2b07a;
     --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   }
 }
@@ -181,15 +181,33 @@ main:focus {
   box-shadow: var(--shadow);
 }
 
-.mark {
+.mark,
+.lattice {
   display: block;
-  color: var(--steel);
+  height: auto;
+  color: var(--wood);
+}
+
+.mark {
+  aspect-ratio: 140 / 40;
+}
+
+.lattice {
+  aspect-ratio: 84 / 72;
+}
+
+.lattice-home {
+  width: 6.75rem;
+  margin: 0 0 0.85rem;
+}
+
+.lattice-gutter {
+  display: none;
 }
 
 .mast.is-home .mark {
-  width: 4.25rem;
-  height: auto;
-  margin: 0 0 0.7rem;
+  width: 8.75rem;
+  margin: 0 0 0.85rem;
 }
 
 .mast.is-home .site-name {
@@ -224,8 +242,7 @@ main:focus {
 }
 
 .mast:not(.is-home) .mark {
-  width: 2.2rem;
-  height: auto;
+  width: 4.4rem;
   flex: none;
 }
 
@@ -278,29 +295,40 @@ a.site-name:hover {
 
 .nav-list a[aria-current="page"] {
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.28em;
+  text-decoration: none;
 }
 
-.track {
-  flex: 1 0 100%;
-  height: 0.95rem;
-  margin-top: 0.85rem;
-  background-color: var(--steel);
-  -webkit-mask-image: var(--track);
-  mask-image: var(--track);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+.nav-list a[aria-current="page"]::after {
+  content: "";
+  display: block;
+  height: 0.62rem;
+  margin-top: 0.16rem;
+}
+
+.ties,
+main h1::after,
+main h2::after,
+.nav-list a[aria-current="page"]::after {
+  background-color: var(--wood);
+  -webkit-mask-image: var(--ties);
+  mask-image: var(--ties);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
   -webkit-mask-position: left center;
   mask-position: left center;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  -webkit-mask-size: 1.65rem 100%;
+  mask-size: 1.65rem 100%;
 }
 
-.mast.is-home .track {
-  margin-top: 1.05rem;
-  margin-bottom: 0.85rem;
+.ties {
+  flex: 1 0 100%;
+  height: 0.95rem;
+  margin-top: 0.7rem;
+}
+
+.mast.is-home .ties {
+  margin-top: 0.95rem;
+  margin-bottom: 0.95rem;
 }
 
 main h1 {
@@ -317,18 +345,9 @@ main h1::after,
 main h2::after {
   content: "";
   display: block;
-  width: min(9rem, 72%);
-  height: 0.78rem;
-  margin-top: 0.38rem;
-  background-color: var(--steel);
-  -webkit-mask-image: var(--track);
-  mask-image: var(--track);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: left center;
-  mask-position: left center;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  width: 100%;
+  height: 0.85rem;
+  margin-top: 0.45rem;
 }
 
 .post-list :is(h2, h3)::after,
@@ -537,6 +556,21 @@ main :is(ul, ol):not(.post-list, .work-list, .roles) {
   padding-left: 1.2rem;
 }
 
+@media (min-width: 62rem) {
+  .lattice-gutter {
+    display: block;
+    position: fixed;
+    top: 5.5rem;
+    left: max(1.25rem, calc(50% - 21rem - 6.4rem));
+    width: 4.6rem;
+    pointer-events: none;
+  }
+
+  .lattice-home {
+    display: none;
+  }
+}
+
 @media (max-width: 40rem) {
   html,
   body {
@@ -549,6 +583,10 @@ main :is(ul, ol):not(.post-list, .work-list, .roles) {
     margin: 0;
     box-shadow: none;
   }
+
+  .mast.is-home .mark {
+    width: min(8.75rem, 70%);
+  }
 }
 
 @media (forced-colors: active) {
@@ -558,10 +596,12 @@ main :is(ul, ol):not(.post-list, .work-list, .roles) {
     border-color: CanvasText;
   }
 
-  .track,
+  .ties,
   main h1::after,
   main h2::after,
-  .mark {
+  .nav-list a[aria-current="page"]::after,
+  .mark,
+  .lattice {
     background-color: CanvasText;
     color: CanvasText;
   }
@@ -584,7 +624,8 @@ main :is(ul, ol):not(.post-list, .work-list, .roles) {
 
   .skip,
   nav,
-  .colophon {
+  .colophon,
+  .lattice-gutter {
     display: none;
   }
 

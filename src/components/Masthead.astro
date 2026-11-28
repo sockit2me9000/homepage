@@ -1,4 +1,5 @@
 ---
+import Lattice from './Lattice.astro';
 import Mark from './Mark.astro';
 import { nav, siteName, tagline } from '../data/site';
 import { isCurrent } from '../lib/posts';
@@ -12,6 +13,7 @@ const pathname = Astro.url.pathname;
 ---
 
 <header class:list={['mast', { 'is-home': isHome }]}>
+  {isHome && <Lattice placement="home" />}
   <div class="brand">
     <Mark />
     <div class="brand-text">
@@ -40,5 +42,5 @@ const pathname = Astro.url.pathname;
       }
     </ul>
   </nav>
-  <div class="track" aria-hidden="true"></div>
+  <div class="ties" aria-hidden="true"></div>
 </header>

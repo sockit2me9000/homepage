@@ -1,0 +1,22 @@
+---
+interface Props {
+  placement: 'home' | 'gutter';
+}
+
+const { placement } = Astro.props;
+---
+
+<svg
+  class:list={['lattice', `lattice-${placement}`]}
+  viewBox="0 0 84 72"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M8 8 H76 M8 64 H76 M12 8 V64 M42 8 V64 M72 8 V64 M12 10 L42 62 M42 10 L12 62 M42 10 L72 62 M72 10 L42 62"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.1"
+    stroke-linecap="square"
+    stroke-linejoin="miter"></path>
+</svg>
