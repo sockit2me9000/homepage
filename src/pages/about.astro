@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Record"
+  description="How to read Justin Toomey's catalog. FlightSafety, Draftable, and Forking Paths. Not an employment history."
+>
+  <h1>Record</h1>
+  <p>
+    The catalog is the record: FlightSafety, <a href="https://draftable.fun/">draftable.fun</a>, and
+    <a href="https://forkingpaths.net/">forkingpaths.net</a>, plus the stream. Aviation enterprise work and the indie
+    sites are entries in the same index.
+  </p>
+  <p>This is not an employment history. Titles, dates, and any earlier work are not written here.</p>
+  <ul class="record">
+    <li>
+      <span class="kind">Enterprise</span>
+      <a href="/work/#flightsafety">FlightSafety</a>
+    </li>
+    <li>
+      <span class="kind">Live</span>
+      <a href="/work/#draftable">draftable.fun</a>
+    </li>
+    <li>
+      <span class="kind">Live</span>
+      <a href="/work/#forking-paths">forkingpaths.net</a>
+    </li>
+    <li>
+      <span class="kind">Stream</span>
+      <a href="/blog/">Essays and linked blurbs</a>
+    </li>
+  </ul>
+  <p>
+    Essays are Markdown files in <code>src/content/blog</code>. A linked blurb sets <code>kind: link</code>. There is an
+    <a href="/rss.xml">RSS feed</a>.
+  </p>
+</Base>

@@ -1,0 +1,54 @@
+---
+import { entryHref, formatIndexDate, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  level: 2 | 3;
+}
+
+const { posts, level } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+---
+
+<ol class="feed" data-feed>
+  {
+    posts.map((post, index) => {
+      const external = post.data.kind === 'link';
+      const href = entryHref(post);
+      return (
+        <li class:list={['entry', { 'is-link': external }]} data-href={href}>
+          <div class="entry-meta">
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="kind">{external ? 'Link' : 'Essay'}</span>
+            <time datetime={post.data.pubDate.toISOString()}>{formatIndexDate(post.data.pubDate)}</time>
+          </div>
+          <div class="entry-body">
+            <Heading>
+              <a href={href} rel={external ? 'external' : undefined}>
+                {post.data.title}
+                {external && (
+                  <span class="arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                )}
+                {external && <span class="sr"> (external)</span>}
+              </a>
+              {external && (
+                <a class="perma" href={`/blog/${post.id}/`} aria-label={`Permalink for ${post.data.title}`}>
+                  #
+                </a>
+              )}
+            </Heading>
+            {(post.data.sample || post.data.draft) && (
+              <p class="entry-flags">
+                {post.data.sample && <span class="flag">Sample</span>}
+                {post.data.draft && <span class="flag flag-draft">Draft</span>}
+              </p>
+            )}
+            <p>{post.data.description}</p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>

@@ -1,0 +1,37 @@
+---
+import Builds from '../components/Builds.astro';
+import Feed from '../components/Feed.astro';
+import { siteDescription } from '../data/site';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Justin Toomey" description={siteDescription}>
+  <p class="bio">
+    I build software at two scales. At FlightSafety the scope is product and architecture for aviation training. The
+    same index holds the indie sites,
+    <a href="https://draftable.fun/">Draftable</a> and <a href="https://forkingpaths.net/">Forking Paths</a>.
+  </p>
+
+  <div class="tracks">
+    <section class="track" aria-labelledby="builds-heading">
+      <h2 id="builds-heading"><span class="idx">01</span> Builds</h2>
+      <Builds variant="home" />
+    </section>
+    <section class="track" aria-labelledby="stream-heading">
+      <h2 id="stream-heading"><span class="idx">02</span> The Stream</h2>
+      <p class="dek">Essays stay on the site. Linked blurbs leave it. Both are samples until they are replaced.</p>
+      {
+        posts.length === 0 ? (
+          <p>
+            No entries yet. Add a Markdown file in <code>src/content/blog</code>.
+          </p>
+        ) : (
+          <Feed posts={posts} level={3} />
+        )
+      }
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,47 @@
+---
+import { builds } from '../data/builds';
+
+interface Props {
+  variant: 'home' | 'full';
+}
+
+const { variant } = Astro.props;
+const sites = builds.filter((build) => build.status === 'Live');
+const enterprise = builds.find((build) => build.status === 'Enterprise');
+---
+
+<div class="builds">
+  <ul class="cards">
+    {
+      sites.map((build) => (
+        <li>
+          <a class="card" href={build.href} rel="external" id={variant === 'full' ? build.id : undefined}>
+            <span class="card-top">
+              <span class="card-name">{build.name}</span>
+              <span class="badge">{build.status}</span>
+            </span>
+            <span class="card-summary">{build.summary}</span>
+            {variant === 'full' && <span class="card-note">{build.note}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    enterprise && (
+      <article class="narrative" id={variant === 'full' ? enterprise.id : undefined}>
+        <p class="entry-meta">
+          <span class="kind">{enterprise.status}</span>
+          <a href={enterprise.href} rel="external">
+            {enterprise.name}
+            <span class="arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </p>
+        <p>{enterprise.summary}</p>
+        {variant === 'full' && <p class="card-note">{enterprise.note}</p>}
+      </article>
+    )
+  }
+</div>

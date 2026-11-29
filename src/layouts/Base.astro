@@ -1,0 +1,85 @@
+---
+import Footer from '../components/Footer.astro';
+import Rail from '../components/Rail.astro';
+import { builds } from '../data/builds';
+import { siteDescription, siteName } from '../data/site';
+import { formatIndexDate, getPosts } from '../lib/posts';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  kind?: 'website' | 'article';
+}
+
+const { title, description = siteDescription, kind = 'website' } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const documentTitle = isHome ? siteName : `${title} · ${siteName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const feedUrl = new URL('/rss.xml', Astro.site);
+const posts = await getPosts();
+
+const searchItems = [
+  { title: 'Index', href: '/', meta: 'Page' },
+  { title: 'Stream', href: '/blog/', meta: 'Page' },
+  { title: 'Builds', href: '/work/', meta: 'Page' },
+  { title: 'Record', href: '/about/', meta: 'Page' },
+  ...builds.map((build) => ({
+    title: build.name,
+    href: `/work/#${build.id}`,
+    meta: build.status,
+  })),
+  ...posts.map((post) => ({
+    title: post.data.title,
+    href: `/blog/${post.id}/`,
+    meta: `${post.data.kind === 'link' ? 'Link' : 'Essay'} ${formatIndexDate(post.data.pubDate)}`,
+  })),
+];
+
+const indexJson = JSON.stringify(searchItems).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${siteName} RSS`} href={feedUrl.href} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={kind} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="shell">
+      <Rail isHome={isHome} />
+      <div class="pane">
+        <main id="content" tabindex="-1">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
+    <div class="search" id="search" hidden role="dialog" aria-modal="true" aria-labelledby="search-label">
+      <div class="search-panel">
+        <p class="search-label" id="search-label">Search the index</p>
+        <input id="search-input" type="search" placeholder="Name, essay, site" autocomplete="off" />
+        <ul id="search-results"></ul>
+      </div>
+    </div>
+    <script type="application/json" id="index-data" set:html={indexJson}></script>
+    <script>
+      import { boot } from '../scripts/shell';
+
+      const raw = document.getElementById('index-data')?.textContent ?? '[]';
+      boot(JSON.parse(raw) as { title: string; href: string; meta: string }[]);
+    </script>
+  </body>
+</html>

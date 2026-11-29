@@ -1,0 +1,27 @@
+---
+import Feed from '../../components/Feed.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base
+  title="Stream"
+  description="Essays and linked blurbs by Justin Toomey. The entries currently in the stream are labeled samples."
+>
+  <h1>Stream</h1>
+  <p class="dek">
+    Essays are the long entries. Linked blurbs are indented and leave the site. Everything here is a sample, written so
+    the index can be read and then replaced.
+  </p>
+  {
+    posts.length === 0 ? (
+      <p>
+        No entries yet. Add a Markdown file in <code>src/content/blog</code>.
+      </p>
+    ) : (
+      <Feed posts={posts} level={2} />
+    )
+  }
+</Base>
