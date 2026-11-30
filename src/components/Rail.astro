@@ -1,5 +1,6 @@
 ---
 import { nav, siteName, version } from '../data/site';
+import { withBase } from '../lib/paths';
 import { isCurrent } from '../lib/posts';
 
 interface Props {
@@ -16,7 +17,7 @@ const pathname = Astro.url.pathname;
       isHome ? (
         <h1 class="who">{siteName}</h1>
       ) : (
-        <a class="who" href="/">
+        <a class="who" href={withBase('/')}>
           {siteName}
         </a>
       )
@@ -36,7 +37,7 @@ const pathname = Astro.url.pathname;
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}>
+            <a href={withBase(item.href)} aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           </li>
@@ -46,7 +47,7 @@ const pathname = Astro.url.pathname;
   </nav>
   <p class="rail-foot">
     <span>J K move</span>
-    <a href="/rss.xml">RSS</a>
+    <a href={withBase('/rss.xml')}>RSS</a>
     <span>v{version}</span>
   </p>
 </header>

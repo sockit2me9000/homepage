@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
 ---
 
 <Base
@@ -16,23 +17,23 @@ import Base from '../layouts/Base.astro';
   <ul class="record">
     <li>
       <span class="kind">Enterprise</span>
-      <a href="/work/#flightsafety">FlightSafety</a>
+      <a href={withBase('/work/#flightsafety')}>FlightSafety</a>
     </li>
     <li>
       <span class="kind">Live</span>
-      <a href="/work/#draftable">draftable.fun</a>
+      <a href={withBase('/work/#draftable')}>draftable.fun</a>
     </li>
     <li>
       <span class="kind">Live</span>
-      <a href="/work/#forking-paths">forkingpaths.net</a>
+      <a href={withBase('/work/#forking-paths')}>forkingpaths.net</a>
     </li>
     <li>
       <span class="kind">Stream</span>
-      <a href="/blog/">Essays and linked blurbs</a>
+      <a href={withBase('/blog/')}>Essays and linked blurbs</a>
     </li>
   </ul>
   <p>
     Essays are Markdown files in <code>src/content/blog</code>. A linked blurb sets <code>kind: link</code>. There is an
-    <a href="/rss.xml">RSS feed</a>.
+    <a href={withBase('/rss.xml')}>RSS feed</a>.
   </p>
 </Base>

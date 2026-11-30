@@ -18,7 +18,7 @@ A few rules that are easy to keep:
 - Prefer the original page to a commentary about the page, unless the commentary is the point.
 - If you have nothing to add, a link with a clause of context is enough. Not every pointer needs an essay.
 
-Subscription belongs in the same family. A person who wants the next post should not have to make an account. This site publishes an [RSS feed](/rss.xml). A feed reader is an old tool, and it is still the one that respects the reader: they choose what arrives, and they can leave by deleting a row.
+Subscription belongs in the same family. A person who wants the next post should not have to make an account. This site publishes an [RSS feed](../../rss.xml). A feed reader is an old tool, and it is still the one that respects the reader: they choose what arrives, and they can leave by deleting a row.
 
 > Bring a link. Leave a link. That is the whole network.
 

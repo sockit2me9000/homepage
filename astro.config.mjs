@@ -1,10 +1,11 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
-// Replace `site` with the real origin before publishing.
-// RSS, the sitemap, and canonical URLs all use it.
+// Project site: https://sockit2me9000.github.io/homepage/
+// `site` is the origin. `base` is the repository path.
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://sockit2me9000.github.io',
+  base: '/homepage',
   output: 'static',
   compressHTML: true,
   trailingSlash: 'always',

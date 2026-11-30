@@ -1,4 +1,8 @@
+---
+import { withBase } from '../lib/paths';
+---
+
 <footer class="colophon">
   <p>Sample essays and sample link blurbs stay labeled. The named sites and FlightSafety are not samples.</p>
-  <p><a href="/rss.xml">RSS</a></p>
+  <p><a href={withBase('/rss.xml')}>RSS</a></p>
 </footer>
