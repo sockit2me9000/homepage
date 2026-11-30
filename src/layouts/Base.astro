@@ -3,6 +3,7 @@ import Footer from '../components/Footer.astro';
 import Rail from '../components/Rail.astro';
 import { builds } from '../data/builds';
 import { siteDescription, siteName } from '../data/site';
+import { withBase } from '../lib/paths';
 import { formatIndexDate, getPosts } from '../lib/posts';
 import '../styles/global.css';
 
@@ -13,25 +14,26 @@ interface Props {
 }
 
 const { title, description = siteDescription, kind = 'website' } = Astro.props;
-const isHome = Astro.url.pathname === '/';
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isHome = pathname === import.meta.env.BASE_URL;
 const documentTitle = isHome ? siteName : `${title} · ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const feedUrl = new URL('/rss.xml', Astro.site);
+const feedUrl = new URL(withBase('/rss.xml'), Astro.site);
 const posts = await getPosts();
 
 const searchItems = [
-  { title: 'Index', href: '/', meta: 'Page' },
-  { title: 'Stream', href: '/blog/', meta: 'Page' },
-  { title: 'Builds', href: '/work/', meta: 'Page' },
-  { title: 'Record', href: '/about/', meta: 'Page' },
+  { title: 'Index', href: withBase('/'), meta: 'Page' },
+  { title: 'Stream', href: withBase('/blog/'), meta: 'Page' },
+  { title: 'Builds', href: withBase('/work/'), meta: 'Page' },
+  { title: 'Record', href: withBase('/about/'), meta: 'Page' },
   ...builds.map((build) => ({
     title: build.name,
-    href: `/work/#${build.id}`,
+    href: withBase(`/work/#${build.id}`),
     meta: build.status,
   })),
   ...posts.map((post) => ({
     title: post.data.title,
-    href: `/blog/${post.id}/`,
+    href: withBase(`/blog/${post.id}/`),
     meta: `${post.data.kind === 'link' ? 'Link' : 'Essay'} ${formatIndexDate(post.data.pubDate)}`,
   })),
 ];
@@ -47,7 +49,7 @@ const indexJson = JSON.stringify(searchItems).replace(/</g, '\\u003c');
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${siteName} RSS`} href={feedUrl.href} />
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />

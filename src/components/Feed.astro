@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths';
 import { entryHref, formatIndexDate, type Post } from '../lib/posts';
 
 interface Props {
@@ -34,7 +35,7 @@ const Heading = level === 2 ? 'h2' : 'h3';
                 {external && <span class="sr"> (external)</span>}
               </a>
               {external && (
-                <a class="perma" href={`/blog/${post.id}/`} aria-label={`Permalink for ${post.data.title}`}>
+                <a class="perma" href={withBase(`/blog/${post.id}/`)} aria-label={`Permalink for ${post.data.title}`}>
                   #
                 </a>
               )}

@@ -4,13 +4,13 @@ A personal site: an index, a stream of essays and linked blurbs, and a catalog o
 
 The essays and link blurbs in the repo are **samples**. They are labeled on the site. Draftable, Forking Paths, and FlightSafety are the named entries. The record does not invent other employers, titles, or dates.
 
-`site` in `astro.config.mjs` is `https://example.com`. Change it to the real origin before publishing. RSS, the sitemap, and canonical URLs use that value.
+GitHub Pages publishes the built site at `https://sockit2me9000.github.io/homepage/`. `site` and `base` in `astro.config.mjs` match that address. RSS, the sitemap, and canonical URLs use them. Pushes to `main` run `.github/workflows/pages.yml`. In the repository settings, Pages has to use **GitHub Actions** as the source. A `.nojekyll` file sits at the repo root and in the published output so Pages does not run Jekyll on the Astro source.
 
 ## Commands
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321
+npm run dev      # http://localhost:4321/homepage/
 npm run verify   # typecheck, production build, and HTML checks
 npm run preview  # serve dist/ after a build
 ```

@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { withBase } from './paths';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -24,18 +25,21 @@ export function entryHref(post: Post): string {
   if (post.data.kind === 'link' && post.data.link) {
     return post.data.link;
   }
-  return `/blog/${post.id}/`;
+  return withBase(`/blog/${post.id}/`);
 }
 
 export function isCurrent(pathname: string, href: string): boolean {
-  if (href === '/rss.xml') {
-    return pathname === '/rss.xml';
+  const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const bare = href.split('#')[0] ?? href;
+  const target = withBase(bare);
+
+  if (!target.endsWith('/')) {
+    return pathname === target;
   }
 
-  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  if (href === '/') {
-    return path === '/';
+  if (target === import.meta.env.BASE_URL) {
+    return current === import.meta.env.BASE_URL;
   }
 
-  return path.startsWith(href);
+  return current.startsWith(target);
 }

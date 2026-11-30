@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 function read(path) {
   return readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -55,7 +55,7 @@ expectIncludes('dist/blog/the-page-is-the-product/index.html', [
 expectIncludes('dist/blog/bring-a-link/index.html', [
   'Bring a link, leave a link',
   'Sample post.',
-  'href="/rss.xml"',
+  'href="../../rss.xml"',
   'Daring Fireball',
 ]);
 
@@ -98,6 +98,7 @@ for (const forbidden of ['Google', 'Apple', 'Microsoft', 'Meta', 'Amazon', 'NetJ
 }
 
 expectIncludes('dist/rss.xml', [
+  '<link>https://sockit2me9000.github.io/homepage/</link>',
   'The page is the product (sample)',
   'Bring a link, leave a link (sample)',
   'Decide the temperature first (sample)',
@@ -106,5 +107,7 @@ expectIncludes('dist/rss.xml', [
 
 expectIncludes('dist/404.html', ['Not in the index']);
 expectIncludes('dist/sitemap-index.xml', ['sitemap']);
+expectIncludes('dist/index.html', ['href="/homepage/"', 'href="/homepage/blog/"']);
+assert.equal(existsSync(new URL('../dist/.nojekyll', import.meta.url)), true, 'dist/.nojekyll is missing');
 
 console.log('verify-build: ok');
